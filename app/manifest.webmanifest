@@ -1,0 +1,20 @@
+{
+  "name": "مكتبة الرياضيات · ميس أسماء",
+  "short_name": "الرياضيات",
+  "description": "كل مواد الرياضيات في مكان واحد: الفيديوهات، المراجعات، الألعاب والامتحانات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#fffdf7",
+  "theme_color": "#2f8f83",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

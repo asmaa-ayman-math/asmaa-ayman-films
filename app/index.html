@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتبة الرياضيات · ميس أسماء</title>
+<meta name="description" content="كل مواد الرياضيات في مكان واحد: الفيديوهات، المراجعات، الألعاب والامتحانات.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f8f83">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الرياضيات">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<style>
+:root{
+  --cream:#fffdf7;
+  --card:#ffffff;
+  --ink:#22303a;
+  --muted:#6b7a85;
+  --teal:#2f8f83;
+  --teal-deep:#1d6f66;
+  --teal-soft:#e6f2f0;
+  --pink:#f6c6d0;
+  --pink-soft:#fdeef2;
+  --gold:#c9a227;
+  --gold-soft:#fdf3d7;
+  --violet:#7b61c9;
+  --violet-soft:#efebfb;
+  --line:#efe6d8;
+  --shadow:0 6px 18px rgba(34,48,58,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(circle at 10% 0%, #fdeef2 0, rgba(253,238,242,0) 40%),
+    radial-gradient(circle at 92% 6%, #e6f2f0 0, rgba(230,242,240,0) 38%),
+    var(--cream);
+  color:var(--ink);
+  font-family:"Segoe UI","Tahoma",-apple-system,BlinkMacSystemFont,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  min-height:100vh;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ---------- header ---------- */
+.top{
+  padding:calc(14px + env(safe-area-inset-top)) 16px 10px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:12px 14px;
+  box-shadow:var(--shadow);
+}
+.crest{width:64px;height:auto;flex:0 0 auto;margin-inline-start:auto}
+.brand-text{min-width:0}
+.school-ar{font-weight:700;font-size:15px;line-height:1.35}
+.school-en{font-size:11px;color:var(--muted);line-height:1.35;letter-spacing:.2px}
+.dept{
+  display:inline-block;margin-top:6px;
+  font-size:10px;font-weight:700;letter-spacing:1.2px;
+  color:#fff;background:linear-gradient(135deg,var(--teal),var(--teal-deep));
+  padding:3px 9px;border-radius:999px;
+}
+
+/* ---------- hero ---------- */
+.hero{padding:18px 18px 6px;text-align:center}
+.hero h1{
+  margin:0 0 6px;font-size:25px;line-height:1.35;
+  letter-spacing:-.2px;
+}
+.hero h1 .hl{
+  background:linear-gradient(180deg,transparent 62%,var(--pink) 62%);
+  padding:0 4px;border-radius:4px;
+}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.install{
+  margin-top:14px;border:0;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#f2a1b5,#e0678a);
+  padding:11px 20px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(224,103,138,.35);
+}
+.install:active{transform:translateY(1px)}
+
+/* ---------- chips ---------- */
+.chips{
+  position:sticky;top:0;z-index:20;
+  display:flex;gap:8px;overflow-x:auto;
+  padding:12px 16px;
+  background:rgba(255,253,247,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;font-size:13px;font-weight:700;
+  padding:8px 15px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--ink);
+}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ---------- sections ---------- */
+section.block{padding:22px 16px 4px;scroll-margin-top:64px}
+.block-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;padding:0 2px}
+.block-head h2{margin:0;font-size:19px}
+.block-head .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.block-head .num{
+  margin-inline-start:auto;font-size:11px;font-weight:700;color:var(--muted);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;
+}
+
+.cards{display:grid;gap:11px}
+.card{
+  display:flex;align-items:center;gap:13px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:14px;
+  box-shadow:var(--shadow);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.card:active{transform:scale(.985);box-shadow:0 3px 10px rgba(34,48,58,.10)}
+.ico{
+  width:52px;height:52px;flex:0 0 auto;border-radius:16px;
+  display:grid;place-items:center;
+}
+.ico svg{width:26px;height:26px}
+.ico.teal{background:linear-gradient(135deg,#3aa79a,#1d6f66)}
+.ico.pink{background:linear-gradient(135deg,#f7b9c8,#e0678a)}
+.ico.gold{background:linear-gradient(135deg,#e8c451,#c9a227)}
+.ico.violet{background:linear-gradient(135deg,#9a86e0,#6a4fc0)}
+.ico.sky{background:linear-gradient(135deg,#6fb6e8,#3c7fb8)}
+.txt{min-width:0;flex:1}
+.txt .t{font-weight:700;font-size:16px;line-height:1.4}
+.txt .d{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.chev{flex:0 0 auto;color:#c3ced6}
+.chev svg{width:18px;height:18px}
+.badge{
+  display:inline-block;font-size:10.5px;font-weight:700;
+  color:var(--teal-deep);background:var(--teal-soft);
+  padding:2px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:2px;
+}
+
+/* video rows */
+.vcard{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:10px 12px;box-shadow:var(--shadow);
+}
+.vcard:active{transform:scale(.985)}
+.play{
+  width:46px;height:46px;flex:0 0 auto;border-radius:14px;
+  background:linear-gradient(135deg,#3aa79a,#1d6f66);
+  display:grid;place-items:center;border:0;cursor:pointer;
+}
+.play svg{width:20px;height:20px;margin-inline-start:2px}
+.vcard .t{font-weight:700;font-size:14.5px;line-height:1.4}
+.vcard .m{font-size:11.5px;color:var(--muted)}
+.dur{
+  margin-inline-start:auto;font-size:11.5px;font-weight:700;color:var(--muted);
+  background:#f7f4ee;border-radius:8px;padding:3px 8px;flex:0 0 auto;
+}
+
+/* note + footer */
+.note{
+  margin:22px 16px 0;padding:12px 14px;
+  background:var(--gold-soft);border:1px solid #f2e2b4;border-radius:16px;
+  font-size:12.5px;color:#7a6420;line-height:1.6;
+}
+footer{
+  margin:24px 16px 0;padding:18px 4px 0;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:var(--muted);line-height:1.9;
+}
+footer .name{font-weight:700;color:var(--ink);font-size:13px}
+footer .upd{margin-top:8px;font-size:11px;color:#9aa7b0}
+
+/* player */
+.player{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(18,26,31,.94);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom));
+}
+.player[hidden]{display:none}
+.player .bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.player .bar .tt{color:#fff;font-size:14px;font-weight:700;flex:1;min-width:0}
+.player .bar button{
+  background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:12px;
+  width:38px;height:38px;font-size:18px;cursor:pointer;font-family:inherit;
+}
+.player video{width:100%;border-radius:14px;background:#000;max-height:70vh}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-text">
+      <div class="school-ar">مدرسة أحمد عصمت الرسمية للغات</div>
+      <div class="school-en">Ahmed Esmat Official Language School</div>
+      <div class="dept">MATH DEPARTMENT</div>
+    </div>
+    <img class="crest" src="crest.png" alt="شعار مدرسة أحمد عصمت الرسمية للغات">
+  </div>
+</header>
+
+<div class="hero">
+  <h1>كل مواد <span class="hl">الرياضيات</span> في مكان واحد</h1>
+  <p>الفيديوهات، المراجعات، الألعاب والامتحانات — من غير ما تدوّري على لينكات.</p>
+  <button class="install" id="installBtn" hidden>ثبّتي التطبيق على الموبايل</button>
+</div>
+
+<nav class="chips" id="chips">
+  <a class="chip on" href="#games">الألعاب</a>
+  <a class="chip" href="#videos">الفيديوهات</a>
+  <a class="chip" href="#reviews">المراجعات</a>
+  <a class="chip" href="#exams">الامتحانات</a>
+</nav>
+
+<main>
+
+  <section class="block" id="games">
+    <div class="block-head">
+      <span class="dot" style="background:var(--violet)"></span>
+      <h2>الألعاب</h2>
+      <span class="num">3 ألعاب</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://asmaa-ayman-math.github.io/asmaa-ayman-prep/">
+        <span class="ico violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="#fff" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="#fff" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="#fff" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="#fff" stroke="none"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">ألعاب الإعدادي</span>
+          <span class="d">Math Clash — ولاد ضد بنات، أولى وتانية وتالتة إعدادي</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://asmaa-ayman-math.github.io/asmaa-ayman-primary/">
+        <span class="ico teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16.5" cy="11" r="1.1" fill="#fff" stroke="none"/><circle cx="18.8" cy="13.2" r="1.1" fill="#fff" stroke="none"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">ألعاب الابتدائي</span>
+          <span class="d">Math Clash — أولى وتانية ابتدائي</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://files.instinct.com/14h4e2uylus7-grade-4-vocabulary-game">
+        <span class="ico gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 015.5 4H10v16H5.5A1.5 1.5 0 014 18.5z"/><path d="M14 4h4.5A1.5 1.5 0 0120 5.5v13a1.5 1.5 0 01-1.5 1.5H14z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">لعبة كلمات جريد ٤</span>
+          <span class="d">كلمات الساينس وبنك أسئلة لكل درس</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" id="videos">
+    <div class="block-head">
+      <span class="dot" style="background:var(--pink)"></span>
+      <h2>الفيديوهات</h2>
+      <span class="num">7 فيديوهات</span>
+    </div>
+
+    <a class="card" href="https://asmaa-ayman-math.github.io/asmaa-ayman-films/" style="margin-bottom:11px">
+      <span class="ico pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="#fff" stroke="none"/></svg>
+      </span>
+      <span class="txt">
+        <span class="t">كل الفيديوهات في صفحة واحدة</span>
+        <span class="d">النسخة النهائية من كل فيلم، مع الوصف والمدة</span>
+      </span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
+
+    <div class="cards" id="videoList">
+      <div class="vcard">
+        <button class="play" data-v="https://asmaa-ayman-math.github.io/asmaa-ayman-films/01-pythagoras.mp4" data-title="فيثاغورس والمصريون القدماء" aria-label="تشغيل فيثاغورس والمصريون القدماء">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="txt"><div class="t">فيثاغورس والمصريون القدماء</div><div class="m">إنجليزي · صوت وترجمة</div></div>
+        <span class="dur">3:01</span>
+      </div>
+
+      <div class="vcard">
+        <button class="play" data-v="https://asmaa-ayman-math.github.io/asmaa-ayman-films/02-medians.mp4" data-title="متوسطات المثلث" aria-label="تشغيل متوسطات المثلث">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="txt"><div class="t">متوسطات المثلث</div><div class="m">إنجليزي · صوت وترجمة</div></div>
+        <span class="dur">1:23</span>
+      </div>
+
+      <div class="vcard">
+        <button class="play" data-v="https://asmaa-ayman-math.github.io/asmaa-ayman-films/03-imaginary-i.mp4" data-title="الضرب في i" aria-label="تشغيل الضرب في i">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="txt"><div class="t">الضرب في i</div><div class="m">إنجليزي · صوت بدون ترجمة</div></div>
+        <span class="dur">1:13</span>
+      </div>
+
+      <div class="vcard">
+        <button class="play" data-v="https://asmaa-ayman-math.github.io/asmaa-ayman-films/04-distance.mp4" data-title="قانون البعد بين نقطتين" aria-label="تشغيل قانون البعد بين نقطتين">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="txt"><div class="t">قانون البعد بين نقطتين</div><div class="m">إنجليزي · صوت بدون ترجمة</div></div>
+        <span class="dur">1:43</span>
+      </div>
+
+      <div class="vcard">
+        <button class="play" data-v="https://asmaa-ayman-math.github.io/asmaa-ayman-films/05-pi.mp4" data-title="من أين جاءت π" aria-label="تشغيل من أين جاءت باي">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="txt"><div class="t">من أين جاءت π</div><div class="m">إنجليزي · صوت بدون ترجمة</div></div>
+        <span class="dur">1:38</span>
+      </div>
+
+      <div class="vcard">
+        <button class="play" data-v="https://asmaa-ayman-math.github.io/asmaa-ayman-films/06-protractor.mp4" data-title="قراءة المنقلة" aria-label="تشغيل قراءة المنقلة">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="txt"><div class="t">قراءة المنقلة</div><div class="m">إنجليزي · صوت بدون ترجمة</div></div>
+        <span class="dur">1:01</span>
+      </div>
+
+      <div class="vcard">
+        <button class="play" data-v="https://asmaa-ayman-math.github.io/asmaa-ayman-films/07-decimals.mp4" data-title="جمع الأعداد العشرية" aria-label="تشغيل جمع الأعداد العشرية">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="txt"><div class="t">جمع الأعداد العشرية</div><div class="m">إنجليزي · صوت بدون ترجمة</div></div>
+        <span class="dur">1:29</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reviews">
+    <div class="block-head">
+      <span class="dot" style="background:var(--teal)"></span>
+      <h2>المراجعات</h2>
+      <span class="num">3 مراجعات</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://files.instinct.com/ff303ssukndf-grade-4-asmaa-ayman">
+        <span class="ico teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5S10 4.5 6.5 4.5H4v14h2.5C10 18.5 12 20 12 20s2-1.5 5.5-1.5H20v-14h-2.5C14 4.5 12 6.5 12 6.5z"/><path d="M12 6.5v13.5"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">لينك جريد ٤ — كل المواد<span class="badge">شامل</span></span>
+          <span class="d">عربي، إنجليزي، ماث، ساينس، دراسات، ICT، كونكت، دين</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://files.instinct.com/ld9jvhmev23a-grade-4-religion-revision">
+        <span class="ico sky">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6.5A2.5 2.5 0 016.5 4H20v13H6.5A2.5 2.5 0 004 19z"/><path d="M4 19a2.5 2.5 0 002.5 2.5H20"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">مراجعة الدين — جريد ٤</span>
+          <span class="d">3 وحدات و21 درس، صح وغلط واختيار وأسئلة مقالية بإجاباتها</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://asmaa-ayman-math.github.io/asmaa-ayman-book/">
+        <span class="ico gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 014.5 4H10a2 2 0 012 2v14a2 2 0 00-2-2H3z"/><path d="M21 5.5A1.5 1.5 0 0019.5 4H14a2 2 0 00-2 2v14a2 2 0 012-2h7z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">الكتاب التفاعلي — أولى إعدادي</span>
+          <span class="d">الوحدة الأولى: 28 درس، كل درس في صفحة بتتقلّب</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" id="exams">
+    <div class="block-head">
+      <span class="dot" style="background:var(--gold)"></span>
+      <h2>الامتحانات</h2>
+      <span class="num">2 بنوك أسئلة</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://files.instinct.com/ff303ssukndf-grade-4-asmaa-ayman?subject=math">
+        <span class="ico violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">بنك أسئلة الماث — جريد ٤</span>
+          <span class="d">أسئلة اختيار من متعدد على كل درس، مع التصحيح</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://files.instinct.com/vxb7hfncu332-grade-4-science-question-bank-answered">
+        <span class="ico pink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5l4 9.5A2.5 2.5 0 0116.7 21H7.3A2.5 2.5 0 015 17.5L9 8z"/><path d="M7.5 15h9"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">بنك أسئلة الساينس — جريد ٤</span>
+          <span class="d">912 سؤال على الدروس، والإجابات في آخر الملف</span>
+        </span>
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="note" id="hint">
+    عشان تركّبي التطبيق على الموبايل: من كروم دوسي على النقط ⋮ فوق، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدها «تثبيت».
+    الألعاب والامتحانات والفيديوهات بتفتح من النت.
+  </div>
+
+  <footer>
+    <div class="name">Idea &amp; Design by Asmaa Ayman</div>
+    <div>Under supervision : Mrs/ Omnia Reda</div>
+    <div>With support of Mrs / Hagar Ali</div>
+    <div class="upd">آخر تحديث 30 ديسمبر 2026</div>
+  </footer>
+
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="bar">
+    <span class="tt" id="playerTitle"></span>
+    <button id="closePlayer" aria-label="قفل">✕</button>
+  </div>
+  <video id="video" controls playsinline preload="none" controlslist="nodownload"></video>
+</div>
+
+<script>
+(function(){
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var blocks = chips.map(function(c){ return document.querySelector(c.getAttribute('href')); });
+  function setActive(id){
+    chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('href') === '#'+id); });
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    blocks.forEach(function(b){ if (b) io.observe(b); });
+  }
+
+  var player = document.getElementById('player');
+  var video = document.getElementById('video');
+  var playerTitle = document.getElementById('playerTitle');
+  document.querySelectorAll('.play').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      playerTitle.textContent = btn.getAttribute('data-title') || '';
+      video.src = btn.getAttribute('data-v');
+      player.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){});
+    });
+  });
+  function closePlayer(){
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    player.hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.getElementById('closePlayer').addEventListener('click', closePlayer);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !player.hidden) closePlayer(); });
+
+  var installBtn = document.getElementById('installBtn');
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; installBtn.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function(){ installBtn.hidden = true; });
+
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
